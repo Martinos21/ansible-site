@@ -4,7 +4,7 @@ nfs_server_export_owner: Martinek
 nfs_server_export_group: Martinek
 nfs_server_export_clients:
   - host: bifur.nti.tul.cz
-    options: rw,sync,no_subtree_check,root_squash
+    options: rw,sync,no_subtree_check
 
 nfs_client_remote_server: bifur.nti.tul.cz
 nfs_client_remote_path: /srv/nfs/share
