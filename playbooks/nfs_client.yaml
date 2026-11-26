@@ -1,0 +1,24 @@
+---
+- name: Konfigurace NFS klienta
+  hosts: kili
+  become: true
+
+  tasks:
+    - name: Instalace klientských balíčků
+      ansible.builtin.dnf:
+        name: nfs-utils
+        state: present
+
+    - name: Vytvoření přípojného bodu
+      ansible.builtin.file:
+        path: "{{ nfs_client_mount_point }}"
+        state: directory
+        mode: "0755"
+
+    - name: Připojení vzdáleného adresáře (a zápis do /etc/fstab)
+      ansible.posix.mount:
+        src: "{{ nfs_client_remote_server }}:{{ nfs_client_remote_path }}"
+        path: "{{ nfs_client_mount_point }}"
+        fstype: nfs
+        opts: "{{ nfs_client_mount_opts }}"
+        state: mounted

@@ -1,0 +1,46 @@
+---
+- name: Konfigurace NFS serveru
+  hosts: kili
+  become: true
+
+  tasks:
+    - name: Instalace serverových balíčků
+      ansible.builtin.dnf:
+        name: nfs-utils
+        state: present
+
+    - name: Vytvoření adresáře pro NFS
+      ansible.builtin.file:
+        path: "{{ nfs_server_export_path }}"
+        state: directory
+        owner: "{{ nfs_server_export_owner }}"
+        group: "{{ nfs_server_export_group }}"
+        mode: "{{ nfs_server_export_mode }}"
+
+    - name: Adresář /etc/exports.d existuje
+      ansible.builtin.file:
+        path: /etc/exports.d
+        state: directory
+        owner: Martinek
+        group: Martinek
+        mode: "0755"
+
+    - name: Konfigurace exportu adresáře
+      ansible.builtin.template:
+        src: exports.j2
+        dest: /etc/exports.d/ansible-nfs.exports
+        owner: Martinek
+        group: Martinek
+        mode: "0644"
+      notify: Reexport NFS
+
+    - name: NFS server běží a startuje po bootu
+      ansible.builtin.service:
+        name: nfs-server
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reexport NFS
+      ansible.builtin.command: exportfs -ra
+      changed_when: true
