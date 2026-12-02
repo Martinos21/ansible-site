@@ -10,3 +10,6 @@
 
 - name: Handle Samba
   ansible.builtin.import_playbook: playbooks/samba.yaml
+
+- name: Handle Docker
+  ansible.builtin.import_playbook: playbooks/docker.yaml

@@ -4,9 +4,11 @@
 
 
 ## Collections requirements
+
 collections:
-  - ansible.posix
-  - community.general
+  - name: community.docker
+  - name: ansible.posix
+  - name: community.general
 
 
 ## Roles requirements

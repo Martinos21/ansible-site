@@ -1,0 +1,22 @@
+- name: Docker
+  hosts: kili
+  become: true
+  roles:
+    - docker
+  tasks:
+    - name: Allow port in TUL
+      ansible.posix.firewalld:
+        zone: home
+        port: "8080/tcp"
+        permanent: true
+        immediate: true
+        state: enabled
+
+    - name: Run hello container
+      community.docker.docker_container:
+        name: hello
+        image: nginxdemos/hello
+        restart_policy: unless-stopped
+        published_ports:
+          - "0.0.0.0:8080:80"
+          - "[::]:8080:80"
